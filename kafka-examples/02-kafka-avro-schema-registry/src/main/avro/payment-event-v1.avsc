@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "com.example.banking.events",
+  "doc": "V1 payment event contract.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "paymentId", "type": "string" },
+    { "name": "accountId", "type": "string" },
+    { "name": "amountMinor", "type": "long" },
+    { "name": "currency", "type": "string" },
+    { "name": "status", "type": "string" },
+    { "name": "eventTime", "type": "string" }
+  ]
+}

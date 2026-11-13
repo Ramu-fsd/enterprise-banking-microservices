@@ -1,0 +1,27 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: kafka-transactions
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+      transaction-id-prefix: payment-tx-${random.uuid}-
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      isolation-level: read_committed
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.example.kafkatransactions.model
+        spring.json.value.default.type: com.example.kafkatransactions.model.PaymentEvent
+        spring.json.use.type.headers: false
+app:
+  kafka:
+    payment-topic: payment-events-transactional
+    audit-topic: payment-audit-events

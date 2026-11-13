@@ -1,0 +1,38 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: kafka-outbox-pattern
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payments
+    username: payments_app
+    password: local_dev_password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: payment-outbox-consumer
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.example.kafkaoutbox.model
+        spring.json.value.default.type: com.example.kafkaoutbox.model.PaymentEvent
+        spring.json.use.type.headers: false
+app:
+  kafka:
+    payment-topic: payment-events-outbox
+  outbox:
+    poll-interval-ms: 1000
+    batch-size: 50

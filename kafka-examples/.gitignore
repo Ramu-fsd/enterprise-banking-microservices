@@ -1,0 +1,51 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+pom.xml.versionsBackup
+release.properties
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test / coverage output
+surefire-reports/
+failsafe-reports/
+jacoco.exec
+site/
+
+# Local database / container artifacts
+*.db
+*.sqlite
+*.pid

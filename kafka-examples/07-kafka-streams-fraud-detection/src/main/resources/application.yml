@@ -1,0 +1,15 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: kafka-streams-fraud-detection
+  kafka:
+    bootstrap-servers: localhost:9092
+app:
+  kafka:
+    input-topic: payment-transactions
+    alert-topic: suspicious-payment-alerts
+    application-id: payment-fraud-detector
+    window-size-seconds: 60
+    max-transactions-per-window: 3
+    high-value-threshold: 10000

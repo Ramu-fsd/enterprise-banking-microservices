@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "com.example.banking.events",
+  "doc": "V2 payment event contract; additive optional fields preserve backward reader compatibility.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "paymentId", "type": "string" },
+    { "name": "accountId", "type": "string" },
+    { "name": "amountMinor", "type": "long" },
+    { "name": "currency", "type": "string" },
+    { "name": "status", "type": "string" },
+    { "name": "eventTime", "type": "string" },
+    { "name": "channel", "type": ["null", "string"], "default": null },
+    { "name": "riskScore", "type": ["null", "int"], "default": null }
+  ]
+}
