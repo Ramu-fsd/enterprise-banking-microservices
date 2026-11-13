@@ -1,0 +1,4 @@
+account:
+  service-name: account-service
+  monitoring:
+    criticality: tier-1

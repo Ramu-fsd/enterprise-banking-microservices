@@ -1,0 +1,11 @@
+account:
+  service-name: account-service
+  inquiry:
+    max-page-size: 100
+    cache-ttl-seconds: 60
+  transfer:
+    daily-limit: 250000
+
+platform:
+  api:
+    default-page-size: 25

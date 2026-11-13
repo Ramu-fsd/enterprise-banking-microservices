@@ -1,0 +1,21 @@
+name: Validate centralized configuration
+
+on:
+  pull_request:
+    paths: ["config-repo/**", "ci/**"]
+  push:
+    branches: [main]
+    paths: ["config-repo/**", "ci/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Basic configuration checks
+        shell: pwsh
+        run: ./ci/validate-config-repo.ps1
+      - name: Secret scanning
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

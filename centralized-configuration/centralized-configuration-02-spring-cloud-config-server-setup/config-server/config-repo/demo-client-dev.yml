@@ -1,0 +1,8 @@
+app:
+  message: "Hello from the DEV profile configuration"
+  feature:
+    transaction-history-enabled: true
+  limits:
+    page-size: 10
+    connect-timeout-ms: 500
+    read-timeout-ms: 1500

@@ -1,0 +1,4 @@
+platform:
+  environment: development
+  observability:
+    log-level: DEBUG

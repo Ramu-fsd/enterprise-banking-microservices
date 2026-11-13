@@ -1,0 +1,9 @@
+platform:
+  observability:
+    correlation-id-header: X-Correlation-ID
+  api:
+    default-page-size: 25
+    maximum-page-size: 100
+  resilience:
+    connect-timeout-ms: 1000
+    response-timeout-ms: 3000

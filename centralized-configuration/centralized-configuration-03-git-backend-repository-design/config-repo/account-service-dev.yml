@@ -1,0 +1,5 @@
+account:
+  database:
+    pool:
+      maximum-size: 4
+      minimum-idle: 1

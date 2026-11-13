@@ -1,0 +1,7 @@
+platform:
+  environment: test
+  feature:
+    transaction-search-enabled: true
+logging:
+  level:
+    com.ram: INFO

@@ -1,0 +1,16 @@
+server:
+  port: 8095
+spring:
+  application:
+    name: account-service
+  config:
+    import: "configserver:http://localhost:8892"
+  cloud:
+    config:
+      username: ${CONFIG_SERVER_USERNAME:config-client}
+      password: ${CONFIG_SERVER_PASSWORD:local-demo-password}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

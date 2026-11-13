@@ -1,0 +1,3 @@
+payment:
+  outbound:
+    response-timeout-ms: 8000

@@ -1,0 +1,7 @@
+payment:
+  outbound:
+    connect-timeout-ms: 1000
+    response-timeout-ms: 4000
+  retry:
+    submission-retry-enabled: false
+    safe-read-max-attempts: 1

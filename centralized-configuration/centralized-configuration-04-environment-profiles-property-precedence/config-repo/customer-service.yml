@@ -1,0 +1,6 @@
+customer:
+  search:
+    maximum-page-size: 50
+    request-timeout-ms: 2500
+  pii:
+    response-masking-enabled: true

@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: payment-service
+payment:
+  outbound:
+    connect-timeout-ms: 1500
+    response-timeout-ms: 5000
+  retry:
+    safe-read-max-attempts: 2
+    submission-retry-enabled: false
+  idempotency:
+    retention-hours: 72

@@ -1,0 +1,29 @@
+server:
+  port: 8094
+
+spring:
+  application:
+    name: account-service
+  config:
+    import: "vault://"
+  cloud:
+    vault:
+      uri: ${VAULT_URI:http://localhost:8200}
+      authentication: TOKEN
+      token: ${VAULT_TOKEN:root}
+      kv:
+        enabled: true
+        backend: secret
+        application-name: account-service
+        default-context: application
+        profile-separator: /
+      fail-fast: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

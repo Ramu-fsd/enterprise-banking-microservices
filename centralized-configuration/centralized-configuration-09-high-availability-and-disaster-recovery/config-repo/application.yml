@@ -1,0 +1,4 @@
+platform:
+  configuration-owner: banking-platform
+  api:
+    default-page-size: 25

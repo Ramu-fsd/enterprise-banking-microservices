@@ -1,0 +1,4 @@
+account:
+  service-name: account-service
+  transfer:
+    daily-limit: 100000

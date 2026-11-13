@@ -1,0 +1,7 @@
+platform:
+  environment: dev
+  feature:
+    transaction-search-enabled: true
+logging:
+  level:
+    com.ram: DEBUG

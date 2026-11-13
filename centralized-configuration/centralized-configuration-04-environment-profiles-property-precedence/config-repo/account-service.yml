@@ -1,0 +1,8 @@
+account:
+  inquiry:
+    cache-enabled: true
+    cache-ttl-seconds: 60
+  database:
+    pool:
+      maximum-size: 12
+      minimum-idle: 2

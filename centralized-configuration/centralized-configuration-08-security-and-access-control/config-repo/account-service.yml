@@ -1,0 +1,4 @@
+account:
+  service-name: account-service
+  security:
+    policy-name: account-read-policy

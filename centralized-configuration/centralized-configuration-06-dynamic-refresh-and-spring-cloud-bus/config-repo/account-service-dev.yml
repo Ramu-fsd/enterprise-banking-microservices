@@ -1,0 +1,4 @@
+account:
+  environment: development
+  transfer:
+    daily-limit: 250000

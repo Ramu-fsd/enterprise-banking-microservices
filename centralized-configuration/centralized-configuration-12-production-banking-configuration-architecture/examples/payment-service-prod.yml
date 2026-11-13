@@ -1,0 +1,12 @@
+payment:
+  service-name: payment-service
+  processing:
+    request-timeout-ms: 2000
+    max-retry-attempts: 2
+    idempotency-required: true
+  resilience:
+    circuit-breaker-enabled: true
+    bulkhead-max-concurrent-calls: 40
+
+# Illustrative non-secret settings only.
+# Do not store credentials, tokens, certificates, or private keys in this file.

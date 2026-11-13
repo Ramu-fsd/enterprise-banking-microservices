@@ -1,0 +1,8 @@
+platform:
+  environment: prod
+  feature:
+    transaction-search-enabled: false
+logging:
+  level:
+    root: WARN
+    com.ram: INFO

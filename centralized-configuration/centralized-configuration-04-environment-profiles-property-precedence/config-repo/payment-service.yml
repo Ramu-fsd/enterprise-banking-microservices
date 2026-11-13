@@ -1,0 +1,9 @@
+payment:
+  outbound:
+    connect-timeout-ms: 1500
+    response-timeout-ms: 5000
+  retry:
+    submission-retry-enabled: false
+    safe-read-max-attempts: 2
+  idempotency:
+    retention-hours: 72

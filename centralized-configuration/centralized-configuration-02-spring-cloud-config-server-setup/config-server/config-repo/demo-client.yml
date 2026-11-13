@@ -1,0 +1,9 @@
+app:
+  name: banking-demo-client
+  message: "Hello from the default centralized configuration"
+  feature:
+    transaction-history-enabled: true
+  limits:
+    page-size: 25
+    connect-timeout-ms: 1000
+    read-timeout-ms: 3000

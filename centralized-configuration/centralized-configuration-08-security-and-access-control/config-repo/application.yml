@@ -1,0 +1,5 @@
+platform:
+  support:
+    team: banking-platform
+  api:
+    default-page-size: 25

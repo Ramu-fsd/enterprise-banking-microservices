@@ -1,0 +1,3 @@
+platform:
+  api:
+    default-page-size: 25

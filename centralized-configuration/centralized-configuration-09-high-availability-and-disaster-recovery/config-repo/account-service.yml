@@ -1,0 +1,4 @@
+account:
+  service-name: account-service
+  availability:
+    mode: multi-instance-config-server

@@ -1,0 +1,4 @@
+platform:
+  api:
+    default-page-size: 25
+    support-contact: platform-operations
