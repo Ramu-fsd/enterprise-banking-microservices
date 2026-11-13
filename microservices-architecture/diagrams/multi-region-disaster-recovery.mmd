@@ -1,0 +1,26 @@
+flowchart TB
+    GLOBAL[Global DNS / Traffic Manager] --> PRIMARY
+    GLOBAL -. failover .-> DR
+    subgraph PRIMARY[Region A - Primary]
+      PA[WAF / API Edge]
+      PS[OpenShift Services]
+      PDB[(Primary Databases)]
+      PK[(Kafka Cluster A)]
+      PA --> PS
+      PS --> PDB
+      PS --> PK
+    end
+    subgraph DR[Region B - Recovery]
+      DA[WAF / API Edge]
+      DS[Standby / Scaled Services]
+      DDB[(Recovery Databases)]
+      DK[(Kafka Cluster B)]
+      DA --> DS
+      DS --> DDB
+      DS --> DK
+    end
+    PDB ==>|Replication / backup policy| DDB
+    PK ==>|Event replication strategy| DK
+    FENCE[Promotion Authority / Write Fencing] -. controls .-> PRIMARY
+    FENCE -. controls .-> DR
+    RECON[Payment Reconciliation / Integrity Checks] --- DR

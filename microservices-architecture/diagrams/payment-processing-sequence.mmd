@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant Edge as WAF / API Gateway
+    participant Payment as Payment Service
+    participant Risk as Risk Service
+    participant DB as Payment DB
+    participant Kafka
+    participant Ledger as Ledger Service
+    participant Notify as Notification Service
+
+    Customer->>Edge: POST /payments + access token + idempotency key
+    Edge->>Edge: Validate token and edge policy
+    Edge->>Payment: Forward authenticated request
+    Payment->>Payment: Authorize resource and validate request
+    Payment->>DB: Check idempotency and payment state
+    Payment->>Risk: Evaluate transaction
+    Risk-->>Payment: Risk decision
+    Payment->>DB: Commit payment state + outbox record
+    Payment-->>Customer: Accepted / Pending
+    Payment->>Kafka: Publish outbox event
+    Kafka->>Ledger: Payment instruction event
+    Ledger->>Ledger: Deduplicate and validate posting
+    Ledger-->>Kafka: Ledger result event
+    Kafka->>Payment: Ledger result
+    Payment->>DB: Update payment status
+    Kafka->>Notify: Payment status event
+    Notify-->>Kafka: Delivery outcome (asynchronous)

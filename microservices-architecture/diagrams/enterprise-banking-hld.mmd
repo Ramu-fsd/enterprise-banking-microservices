@@ -1,0 +1,37 @@
+flowchart TB
+    USER[Customer / Operations User] --> BROWSER[React Web UI]
+    BROWSER --> DNS[Enterprise DNS]
+    DNS --> CDN[CloudFront]
+    CDN --> S3[S3 Static Assets]
+    BROWSER --> WAF[WAF / API Edge]
+    WAF --> ALB[ALB / API Gateway]
+    ALB --> OCP[OpenShift on AWS - ROSA]
+    subgraph DOMAIN[Banking Services]
+      CUSTOMER[Customer Service]
+      ACCOUNT[Account Service]
+      PAYMENT[Payment Service]
+      RISK[Risk and Limits Service]
+      LEDGER[Ledger Service]
+      NOTIFY[Notification Service]
+      REPORT[Reporting / Query Service]
+    end
+    OCP --> CUSTOMER
+    OCP --> ACCOUNT
+    OCP --> PAYMENT
+    OCP --> RISK
+    OCP --> LEDGER
+    OCP --> NOTIFY
+    OCP --> REPORT
+    PAYMENT <--> KAFKA[(Kafka)]
+    RISK <--> KAFKA
+    LEDGER <--> KAFKA
+    NOTIFY <--> KAFKA
+    REPORT <--> KAFKA
+    CUSTOMER --> CDB[(Customer DB)]
+    ACCOUNT --> ADB[(Account DB)]
+    PAYMENT --> PDB[(Payment DB)]
+    LEDGER --> LDB[(Ledger DB)]
+    REPORT --> RDB[(Read Model / Analytics)]
+    PAYMENT --> CACHE[(Redis)]
+    VAULT[Vault / PKI / Workload Identity] -.-> DOMAIN
+    OBS[OpenTelemetry / Splunk / Metrics] -.-> DOMAIN

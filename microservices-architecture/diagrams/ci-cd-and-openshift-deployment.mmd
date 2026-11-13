@@ -1,0 +1,13 @@
+flowchart LR
+    DEV[Developer] --> BB[Bitbucket]
+    BB --> JENKINS[Jenkins Pipeline]
+    JENKINS --> TEST[Build / Unit / Integration Tests]
+    TEST --> SCAN[SAST / Dependency / Image Scan]
+    SCAN --> IMAGE[Immutable Container Image]
+    IMAGE --> REG[Container Registry]
+    REG --> GITOPS[GitOps Config Repository]
+    GITOPS --> ARGO[Argo CD]
+    ARGO --> OCP[OpenShift on AWS]
+    OCP --> PODS[Deployments / Pods / Services / Routes]
+    PODS --> VERIFY[Smoke Tests / Metrics / Traces]
+    VERIFY -->|Release evidence| AUDIT[Release Record]

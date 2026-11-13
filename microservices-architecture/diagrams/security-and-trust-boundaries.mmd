@@ -1,0 +1,13 @@
+flowchart TB
+    BROWSER[Public Browser] -->|HTTPS + OIDC access token| WAF[WAF / API Gateway]
+    IDP[PingFederate / Enterprise IdP] -->|OIDC tokens| BROWSER
+    WAF -->|Validate issuer, audience, signature, expiry, scopes| EDGE[API Edge Policy]
+    EDGE -->|mTLS / trusted workload identity| SVC[Spring Boot Service]
+    SVC -->|Resource-level authorization| AUTHZ[Domain Authorization]
+    SVC -->|mTLS where required| DOWN[Downstream Service]
+    PKI[Internal PKI / Certificate Lifecycle] -.-> WAF
+    PKI -.-> SVC
+    PKI -.-> DOWN
+    VAULT[HashiCorp Vault / Secret Manager] -.-> SVC
+    IAM[Cloud IAM / Kubernetes Service Account] -.-> SVC
+    AUDIT[Audit Events / SIEM / Splunk] -.-> SVC
