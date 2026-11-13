@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "registry.example.com/banking/api-gateway"
+        IMAGE_TAG = "${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+        stage('Build and Test') {
+            steps {
+                sh 'mvn -B clean verify'
+            }
+        }
+        stage('Build Image') {
+            steps {
+                sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -f deployment/docker/Dockerfile .'
+            }
+        }
+        stage('Push Image') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'container-registry',
+                    usernameVariable: 'REGISTRY_USER', passwordVariable: 'REGISTRY_PASSWORD')]) {
+                    sh 'echo "$REGISTRY_PASSWORD" | docker login registry.example.com -u "$REGISTRY_USER" --password-stdin'
+                    sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
+                }
+            }
+        }
+        stage('Deploy to OpenShift') {
+            when { branch 'main' }
+            steps {
+                withCredentials([string(credentialsId: 'openshift-token', variable: 'OPENSHIFT_TOKEN')]) {
+                    sh 'oc login "$OPENSHIFT_API" --token="$OPENSHIFT_TOKEN"'
+                    sh 'oc project banking-platform'
+                    sh 'oc set image deployment/api-gateway api-gateway=${IMAGE_NAME}:${IMAGE_TAG}'
+                    sh 'oc rollout status deployment/api-gateway --timeout=180s'
+                }
+            }
+        }
+    }
+
+    post {
+        always { archiveArtifacts artifacts: 'gateway-service/target/*.jar', allowEmptyArchive: true }
+    }
+}

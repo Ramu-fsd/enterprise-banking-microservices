@@ -1,0 +1,211 @@
+openapi: 3.0.3
+info:
+  title: Banking Account and Payment API
+  version: 1.0.0
+  description: Illustrative contract for account inquiry and payment initiation.
+servers:
+  - url: https://api.example.bank.com
+    description: Production edge URL placeholder
+tags:
+  - name: Accounts
+  - name: Payments
+paths:
+  /api/v1/accounts/{accountId}:
+    get:
+      tags: [Accounts]
+      operationId: getAccount
+      summary: Retrieve an account summary
+      security:
+        - oauth2: [accounts.read]
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 4
+            maxLength: 40
+        - name: X-Correlation-ID
+          in: header
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+      responses:
+        "200":
+          description: Account summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountSummary"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/payments:
+    post:
+      tags: [Payments]
+      operationId: initiatePayment
+      summary: Submit a payment instruction
+      description: Requires durable idempotency enforcement in the Payment Service.
+      security:
+        - oauth2: [payments.write]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 16
+            maxLength: 128
+        - name: X-Correlation-ID
+          in: header
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentRequest"
+      responses:
+        "202":
+          description: Payment accepted for processing; not proof of settlement.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentAccepted"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Idempotency key reused with a different request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://identity.example.bank.com/oauth2/token
+          scopes:
+            accounts.read: Read account summaries
+            payments.write: Initiate payments
+  schemas:
+    AccountSummary:
+      type: object
+      required: [accountId, currency, availableBalance, status]
+      properties:
+        accountId:
+          type: string
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+        availableBalance:
+          type: string
+          description: Decimal amount represented as a string to avoid binary floating-point ambiguity.
+          example: "1250.50"
+        status:
+          type: string
+          enum: [ACTIVE, BLOCKED, CLOSED]
+    PaymentRequest:
+      type: object
+      required: [sourceAccountId, beneficiaryId, amount, currency]
+      properties:
+        sourceAccountId:
+          type: string
+        beneficiaryId:
+          type: string
+        amount:
+          type: string
+          pattern: "^[0-9]+(\\.[0-9]{1,4})?$"
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+        remittanceInformation:
+          type: string
+          maxLength: 140
+    PaymentAccepted:
+      type: object
+      required: [paymentId, status, submittedAt]
+      properties:
+        paymentId:
+          type: string
+        status:
+          type: string
+          enum: [ACCEPTED, PENDING]
+        submittedAt:
+          type: string
+          format: date-time
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
+    ErrorEnvelope:
+      allOf:
+        - $ref: "#/components/schemas/ApiError"
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    Unauthorized:
+      description: Missing or invalid access token
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    Forbidden:
+      description: Authenticated caller lacks permission
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    NotFound:
+      description: Resource not found or not visible to caller
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    RateLimited:
+      description: Client quota exceeded
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    InternalError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"

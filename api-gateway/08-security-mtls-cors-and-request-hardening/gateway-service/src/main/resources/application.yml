@@ -1,0 +1,37 @@
+server:
+  port: 8080
+  max-http-request-header-size: 16KB
+
+spring:
+  application:
+    name: api-gateway-security-lab
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 1000
+        response-timeout: 3s
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+        - RemoveRequestHeader=Proxy-Authorization
+        - RemoveRequestHeader=X-Authenticated-User
+      routes:
+        - id: account-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/accounts/**
+            - Method=GET
+          filters:
+            - StripPrefix=1
+            - AddResponseHeader=X-Content-Type-Options, nosniff
+            - AddResponseHeader=Referrer-Policy, no-referrer
+            - AddResponseHeader=Cache-Control, no-store
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true

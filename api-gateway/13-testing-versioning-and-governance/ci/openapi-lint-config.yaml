@@ -1,0 +1,9 @@
+# Example Redocly configuration. Review rules against enterprise conventions.
+extends:
+  - recommended
+rules:
+  operation-operationId: error
+  operation-summary: error
+  no-unused-components: warn
+  no-server-example.com: off
+  security-defined: error

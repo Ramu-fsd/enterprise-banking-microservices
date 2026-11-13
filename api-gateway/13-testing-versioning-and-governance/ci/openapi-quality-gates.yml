@@ -1,0 +1,35 @@
+# Illustrative CI stages; adapt commands and secrets to your Jenkins/Bitbucket setup.
+stages:
+  - validate-openapi
+  - compatibility
+  - contract-tests
+  - security
+  - publish
+
+jobs:
+  validate-openapi:
+    stage: validate-openapi
+    commands:
+      - "redocly lint openapi/banking-api-v1.yaml --config ci/openapi-lint-config.yaml"
+
+  compatibility:
+    stage: compatibility
+    commands:
+      - "oasdiff breaking released/banking-api-v1.yaml openapi/banking-api-v1.yaml"
+
+  contract-tests:
+    stage: contract-tests
+    commands:
+      - "mvn -B verify -Pcontract-tests"
+
+  security:
+    stage: security
+    commands:
+      - "gitleaks detect --source ."
+      - "dependency-check --scan ."
+
+  publish:
+    stage: publish
+    condition: "all_previous_stages_pass"
+    commands:
+      - "publish-approved-openapi-to-internal-api-catalog"

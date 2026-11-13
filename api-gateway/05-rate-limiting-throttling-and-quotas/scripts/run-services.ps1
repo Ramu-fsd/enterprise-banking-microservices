@@ -1,0 +1,6 @@
+$ErrorActionPreference = "Stop"
+Write-Host "Start Redis first: docker compose up -d redis"
+Write-Host "Open three terminals in this folder and run:"
+Write-Host "  mvn -pl gateway-service -am spring-boot:run"
+Write-Host "  mvn -pl account-service spring-boot:run"
+Write-Host "  mvn -pl customer-service spring-boot:run"

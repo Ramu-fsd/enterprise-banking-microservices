@@ -1,0 +1,6 @@
+$ErrorActionPreference = "Stop"
+$gateway = "http://localhost:8080"
+$health = Invoke-RestMethod "$gateway/actuator/health"
+Write-Host "Gateway health: $($health.status)"
+$result = Invoke-RestMethod "$gateway/api/accounts/1001"
+Write-Host "Account response: $($result | ConvertTo-Json -Compress)"
