@@ -1,0 +1,12 @@
+server:
+  port: 8088
+spring:
+  application:
+    name: idempotency-deduplication
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/idempotency_db}
+    username: ${DB_USERNAME:app}
+    password: ${DB_PASSWORD:app}
+  sql:
+    init:
+      mode: always

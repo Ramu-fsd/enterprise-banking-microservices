@@ -1,0 +1,11 @@
+services:
+ redis:
+  image: redis:7.4-alpine
+  container_name: leader-election-redis
+  ports:
+   - "6380:6379"
+  command: ["redis-server","--appendonly","yes"]
+  volumes:
+   - leader_redis_data:/data
+volumes:
+ leader_redis_data:

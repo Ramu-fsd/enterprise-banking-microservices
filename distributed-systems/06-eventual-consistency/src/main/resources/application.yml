@@ -1,0 +1,33 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: eventual-consistency
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/eventualdb}
+    username: ${SPRING_DATASOURCE_USERNAME:eventual}
+    password: ${SPRING_DATASOURCE_PASSWORD:eventual}
+  sql:
+    init:
+      mode: always
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9093}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+    consumer:
+      group-id: payment-history-projection
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+app:
+  kafka:
+    payment-topic: payment-events
+  outbox:
+    poll-delay-ms: 1500
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

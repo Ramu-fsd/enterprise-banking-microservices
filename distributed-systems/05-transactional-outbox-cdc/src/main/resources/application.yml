@@ -1,0 +1,33 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: transactional-outbox-cdc
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/outboxdb}
+    username: ${SPRING_DATASOURCE_USERNAME:outbox}
+    password: ${SPRING_DATASOURCE_PASSWORD:outbox}
+  sql:
+    init:
+      mode: always
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+    consumer:
+      group-id: payment-audit-demo
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+app:
+  kafka:
+    payment-topic: payment-events
+  outbox:
+    poll-delay-ms: 2000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

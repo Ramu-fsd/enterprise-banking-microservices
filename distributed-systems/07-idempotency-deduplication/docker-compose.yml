@@ -1,0 +1,14 @@
+services:
+ postgres:
+  image: postgres:16-alpine
+  container_name: idempotency-postgres
+  environment:
+   POSTGRES_DB: idempotency_db
+   POSTGRES_USER: app
+   POSTGRES_PASSWORD: app
+  ports:
+   - "5435:5432"
+  volumes:
+   - idempotency_data:/var/lib/postgresql/data
+volumes:
+ idempotency_data:

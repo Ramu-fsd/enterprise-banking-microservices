@@ -1,0 +1,19 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: leader-election-coordination
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  node-id: ${NODE_ID:node-local}
+  cluster: ${CLUSTER_NAME:payment-reconciliation}
+  leader-check-ms: ${LEADER_CHECK_MS:5000}
