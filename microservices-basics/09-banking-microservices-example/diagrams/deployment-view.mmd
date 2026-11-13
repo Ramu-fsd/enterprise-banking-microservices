@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph AWS[Cloud environment - multi-zone]
+      subgraph Z1[Availability Zone A]
+        GW1[Gateway replicas]
+        S1[Service replicas]
+        DB1[(Database primary / node)]
+      end
+      subgraph Z2[Availability Zone B]
+        GW2[Gateway replicas]
+        S2[Service replicas]
+        DB2[(Database replica / node)]
+      end
+      K[Kafka cluster across zones]
+      LB[Managed Load Balancer]
+      OBS[Central Observability]
+      VAULT[Secrets and PKI]
+    end
+    Client[Client] --> LB
+    LB --> GW1
+    LB --> GW2
+    GW1 --> S1
+    GW2 --> S2
+    S1 --> K
+    S2 --> K
+    DB1 <-->|replication| DB2
+    S1 --> OBS
+    S2 --> OBS
+    K --> OBS
+    S1 -. secret retrieval .-> VAULT
+    S2 -. secret retrieval .-> VAULT

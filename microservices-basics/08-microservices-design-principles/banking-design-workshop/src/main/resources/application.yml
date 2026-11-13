@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: banking-design-workshop
+server:
+  port: 8088

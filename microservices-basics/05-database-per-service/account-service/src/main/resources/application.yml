@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: account-service
+  datasource:
+    url: ${ACCOUNT_DB_URL:jdbc:postgresql://localhost:5433/account_db}
+    username: ${ACCOUNT_DB_USERNAME:account_user}
+    password: ${ACCOUNT_DB_PASSWORD:account_local_only}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+server:
+  port: 8081

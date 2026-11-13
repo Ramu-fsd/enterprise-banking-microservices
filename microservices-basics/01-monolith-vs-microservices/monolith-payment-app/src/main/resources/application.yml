@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: monolith-payment-app
+server:
+  port: 8080

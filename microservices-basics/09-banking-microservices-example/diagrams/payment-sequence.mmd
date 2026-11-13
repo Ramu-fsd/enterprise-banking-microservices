@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant U as Customer
+    participant G as API Gateway
+    participant P as Payment Service
+    participant A as Account Service
+    participant R as Risk Service
+    participant K as Kafka
+    participant L as Ledger Service
+    participant N as Notification Service
+    U->>G: Submit payment + idempotency key
+    G->>P: Authenticated payment command
+    P->>P: Validate key and request
+    P->>A: Validate account
+    A-->>P: Account status
+    P->>R: Evaluate risk
+    R-->>P: Risk decision
+    P->>P: Persist PENDING + outbox atomically
+    P-->>U: Accepted / processing
+    P->>K: Publish PaymentInitiated (outbox)
+    K->>L: PaymentInitiated
+    L->>L: Atomic balanced ledger posting
+    L->>K: LedgerPosted
+    K->>P: LedgerPosted
+    P->>P: Update payment state
+    P->>K: Publish PaymentCompleted
+    K->>N: PaymentCompleted
+    N->>U: Send notification

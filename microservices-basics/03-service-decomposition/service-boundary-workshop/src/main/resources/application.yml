@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: service-boundary-workshop
+server:
+  port: 8083

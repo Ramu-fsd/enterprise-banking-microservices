@@ -1,0 +1,65 @@
+# Maven
+**/target/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# Build tools
+.gradle/
+build/
+out/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+config/local/
+
+# Local databases and runtime data
+*.db
+*.sqlite
+data/
+kafka-data/
+postgres-data/
+
+# Test and coverage output
+**/surefire-reports/
+**/failsafe-reports/
+**/site/
+**/jacoco.exec
