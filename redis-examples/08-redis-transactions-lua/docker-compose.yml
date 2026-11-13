@@ -1,0 +1,11 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: redis-transactions
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-transactions-data:/data
+volumes:
+  redis-transactions-data:

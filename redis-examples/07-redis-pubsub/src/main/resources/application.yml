@@ -1,0 +1,10 @@
+server:
+  port: 8097
+spring:
+  application:
+    name: redis-pubsub
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2s

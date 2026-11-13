@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant C as Client
+    participant G as API Gateway
+    participant S as Payment Service
+    participant D as PostgreSQL
+    participant O as Outbox Publisher
+    participant K as Kafka
+    participant R as Redis
+    C->>G: Submit payment + idempotency key
+    G->>S: Authenticated request
+    S->>D: Begin transaction
+    S->>D: Validate and persist payment + outbox
+    D-->>S: Commit
+    S-->>G: Accepted / payment reference
+    G-->>C: Response
+    O->>D: Read unpublished outbox records
+    O->>K: Publish payment event
+    S->>R: Optional cache invalidation / notification

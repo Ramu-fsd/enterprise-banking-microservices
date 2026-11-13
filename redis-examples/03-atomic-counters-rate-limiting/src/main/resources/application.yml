@@ -1,0 +1,10 @@
+server:
+  port: 8093
+spring:
+  application:
+    name: redis-atomic-rate-limiter
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s

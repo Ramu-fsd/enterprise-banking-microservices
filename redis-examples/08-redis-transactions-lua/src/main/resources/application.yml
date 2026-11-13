@@ -1,0 +1,10 @@
+server:
+  port: 8098
+spring:
+  application:
+    name: redis-transactions-lua
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2s

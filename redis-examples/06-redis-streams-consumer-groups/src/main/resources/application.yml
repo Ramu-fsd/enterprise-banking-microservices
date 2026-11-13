@@ -1,0 +1,10 @@
+server:
+  port: 8096
+spring:
+  application:
+    name: redis-streams-consumer-groups
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2s

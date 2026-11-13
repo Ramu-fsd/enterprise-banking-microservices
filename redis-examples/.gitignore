@@ -1,0 +1,17 @@
+target/
+*.class
+*.jar
+*.war
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+dump.rdb
+appendonly.aof

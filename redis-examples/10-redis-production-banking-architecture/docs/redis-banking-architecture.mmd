@@ -1,0 +1,13 @@
+flowchart LR
+    U[Mobile / Web Channels] --> EDGE[WAF / CDN / Load Balancer]
+    EDGE --> GW[API Gateway]
+    GW --> SVC[Spring Boot Services on OpenShift]
+    SVC --> R[(Redis Cluster)]
+    SVC --> DB[(PostgreSQL / Oracle)]
+    SVC --> K[Kafka]
+    K --> CONS[Event Consumers]
+    CONS --> DB
+    SVC --> OBS[Metrics / Logs / Traces]
+    R --> OBS
+    DB --> OBS
+    K --> OBS

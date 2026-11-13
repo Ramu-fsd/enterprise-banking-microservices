@@ -1,0 +1,10 @@
+server:
+  port: 8091
+spring:
+  application:
+    name: cache-aside-customer-profile
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s

@@ -1,0 +1,10 @@
+server:
+  port: 8094
+spring:
+  application:
+    name: redis-ttl-cache-invalidation
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
