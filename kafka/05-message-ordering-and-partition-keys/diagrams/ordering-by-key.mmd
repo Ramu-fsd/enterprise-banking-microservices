@@ -1,0 +1,6 @@
+flowchart LR
+  E1["Account ACC-1001 event 1"] --> P["Key = ACC-1001"]
+  E2["Account ACC-1001 event 2"] --> P
+  E3["Account ACC-1001 event 3"] --> P
+  P --> PART["Same partition"]
+  PART --> ORDER["Ordered append sequence"]

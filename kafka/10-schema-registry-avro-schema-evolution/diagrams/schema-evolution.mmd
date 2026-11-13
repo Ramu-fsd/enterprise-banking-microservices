@@ -1,0 +1,10 @@
+flowchart TD
+    A[Payment Event V1] --> B[Register V1 under subject]
+    B --> C[Deploy consumers that understand V1]
+    C --> D[Propose V2 with optional fields and defaults]
+    D --> E{Compatibility check}
+    E -->|Pass| F[Register V2]
+    E -->|Fail| G[Revise schema or plan a new contract]
+    F --> H[Deploy producer using V2]
+    H --> I[Old and new records coexist in Kafka]
+    I --> J[Consumers resolve writer schema to reader schema]

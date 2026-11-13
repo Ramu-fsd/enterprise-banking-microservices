@@ -1,0 +1,10 @@
+flowchart TD
+    A[Consumer receives event] --> B[Process]
+    B -->|Success| C[Commit / acknowledge]
+    B -->|Transient failure| D[Bounded retry with backoff]
+    D -->|Retry succeeds| C
+    D -->|Attempts exhausted| E[Dead Letter Topic]
+    E --> F[Alert and investigate]
+    F --> G{Approved replay?}
+    G -->|Yes| H[Controlled reprocess]
+    G -->|No| I[Hold and reconcile]

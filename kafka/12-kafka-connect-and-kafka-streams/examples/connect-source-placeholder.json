@@ -1,0 +1,10 @@
+{
+  "name": "account-cdc-source",
+  "config": {
+    "connector.class": "YOUR_VENDOR_SPECIFIC_SOURCE_CONNECTOR",
+    "tasks.max": "3",
+    "topic.prefix": "banking",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "YOUR_AVRO_OR_JSON_CONVERTER"
+  }
+}

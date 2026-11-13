@@ -1,0 +1,7 @@
+flowchart LR
+    A[(payment-events)] --> S[Kafka Streams Source]
+    S --> P[Filter / Map / Join]
+    P --> ST[(State Store)]
+    ST <--> CH[(Changelog Topic)]
+    P --> AG[Aggregate]
+    AG --> O[(fraud-risk-indicators)]

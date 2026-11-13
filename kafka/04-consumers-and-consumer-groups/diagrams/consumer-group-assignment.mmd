@@ -1,0 +1,6 @@
+flowchart TB
+  T["Topic: 6 partitions"]
+  T --> G["Consumer group"]
+  G --> C1["Consumer 1: P0, P1"]
+  G --> C2["Consumer 2: P2, P3"]
+  G --> C3["Consumer 3: P4, P5"]

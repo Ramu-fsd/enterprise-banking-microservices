@@ -1,0 +1,4 @@
+flowchart TB
+  TLS["TLS: encryption in transit"] --> AUTH["Authentication: SASL or mTLS"]
+  AUTH --> ACL["Authorization: Kafka ACLs"]
+  ACL --> RESOURCE["Topic / Group / Cluster resource"]

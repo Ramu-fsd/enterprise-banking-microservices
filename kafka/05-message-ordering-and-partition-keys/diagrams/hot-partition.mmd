@@ -1,0 +1,7 @@
+flowchart TB
+  K1["Many low-volume keys"] --> P0["Partition 0"]
+  K2["Many low-volume keys"] --> P1["Partition 1"]
+  HOT["One high-volume key"] --> P2["Hot partition"]
+  P0 --> C0["Consumer 0"]
+  P1 --> C1["Consumer 1"]
+  P2 --> C2["Consumer 2"]

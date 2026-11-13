@@ -1,0 +1,8 @@
+flowchart LR
+    DB[(Banking Database)] --> SC[Source Connector]
+    SC --> W[Kafka Connect Workers]
+    W -->|Records| T[(Kafka Topics)]
+    T --> SW[Sink Connector]
+    SW --> DL[(Data Lake / Search / Warehouse)]
+    W --- C[Converters and SMTs]
+    W --- O[Offsets, Config and Status]

@@ -1,0 +1,12 @@
+flowchart TD
+    A[Payment request] --> B[Payment Service]
+    B --> C[(Single DB transaction)]
+    C --> D[Update payment state]
+    C --> E[Insert outbox event]
+    E --> F[CDC / Outbox Relay]
+    F --> G[(Kafka topic)]
+    G --> H[Consumer]
+    H --> I[(Consumer DB transaction)]
+    I --> J[Check unique event / operation ID]
+    J --> K[Apply business update]
+    J --> L[Record processed event in inbox]

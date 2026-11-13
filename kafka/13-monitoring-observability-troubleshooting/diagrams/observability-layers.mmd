@@ -1,0 +1,11 @@
+flowchart TD
+    I[Infrastructure: CPU, memory, disk, network] --> B[Kafka brokers and replication]
+    B --> P[Producers and consumers]
+    P --> C[Connect and Streams applications]
+    C --> A[Business outcomes: payment freshness, fraud latency]
+    I -.-> O[Metrics, logs and traces]
+    B -.-> O
+    P -.-> O
+    C -.-> O
+    A -.-> O
+    O --> D[Prometheus / Grafana / Alerting]

@@ -1,0 +1,7 @@
+topic,key,producer,consumers,purpose
+payment.initiated.v1,paymentId,Payment Service outbox relay,Fraud Service; Payment Orchestrator,Payment request accepted
+payment.risk-decision.v1,paymentId,Fraud Service,Payment Orchestrator; Audit,Risk outcome
+payment.authorized.v1,paymentId,Payment Orchestrator,Ledger; Notification,Payment authorized
+payment.rejected.v1,paymentId,Payment Orchestrator,Notification; Analytics,Payment rejected
+ledger.entry-posted.v1,accountId,Ledger Service,Statement; Analytics,Ledger posting event
+payment.status-changed.v1,paymentId,Payment Service,Customer view; Reporting,Payment lifecycle update

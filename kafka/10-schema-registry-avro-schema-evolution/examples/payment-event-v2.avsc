@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "com.example.banking.events",
+  "doc": "V2 adds optional metadata using defaults so older records can be resolved by newer readers.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "paymentId", "type": "string" },
+    { "name": "amount", "type": "double" },
+    { "name": "currency", "type": "string" },
+    { "name": "channel", "type": ["null", "string"], "default": null },
+    { "name": "eventVersion", "type": "int", "default": 1 }
+  ]
+}

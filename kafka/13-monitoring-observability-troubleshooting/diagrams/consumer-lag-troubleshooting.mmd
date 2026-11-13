@@ -1,0 +1,10 @@
+flowchart TD
+    A[Consumer lag increases] --> B{All partitions or one/few?}
+    B -->|One/few| C[Inspect key skew and partition workload]
+    B -->|Most/all| D[Compare ingress and consume rates]
+    C --> E[Check slow records and uneven processing]
+    D --> F[Check consumer capacity and downstream dependencies]
+    E --> G[Fix key/processing bottleneck]
+    F --> H[Fix dependency or scale within partition limit]
+    G --> I[Verify lag drain and event freshness]
+    H --> I

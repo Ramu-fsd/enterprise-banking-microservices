@@ -1,0 +1,8 @@
+flowchart TB
+  P[Producer latency or low throughput] --> B[Broker]
+  C[Consumer lag] --> B
+  B --> CPU[CPU and compression]
+  B --> DISK[Disk latency and throughput]
+  B --> NET[Network and replication]
+  C --> APP[Consumer processing and downstream systems]
+  P --> BUF[Producer batching and buffer]

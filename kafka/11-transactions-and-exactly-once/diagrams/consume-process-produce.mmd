@@ -1,0 +1,6 @@
+flowchart TD
+    A[Consume input record] --> B[Process business logic]
+    B --> C[Publish output record]
+    C --> D[Commit input offset]
+    C -.->|Crash before offset commit| E[Input is replayed]
+    E --> F[Output may be published again]

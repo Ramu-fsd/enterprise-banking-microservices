@@ -1,0 +1,4 @@
+flowchart TB
+  A["At-most-once"] --> B["Commit offset before processing"]
+  C["At-least-once"] --> D["Process, then commit offset"]
+  E["Kafka exactly-once workflow"] --> F["Transactional output + input offset"]

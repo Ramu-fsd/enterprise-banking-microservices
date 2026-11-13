@@ -1,0 +1,9 @@
+flowchart LR
+    P[Payment Service Producer] --> S[Avro Serializer]
+    S <-->|Register or fetch schema| R[Schema Registry]
+    S -->|Schema ID + Avro payload| T[(Kafka Topic)]
+    T --> D[Avro Deserializer]
+    D <-->|Fetch/cache writer schema| R
+    D --> C[Fraud / Ledger Consumer]
+    R --> V[Compatibility validation]
+    V -.->|Allow or reject registration| S

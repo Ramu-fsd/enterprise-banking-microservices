@@ -1,0 +1,6 @@
+flowchart LR
+    K[Kafka Broker JMX] --> J[JMX Prometheus Exporter]
+    J -->|HTTP scrape| P[Prometheus]
+    P --> G[Grafana Dashboards]
+    P --> A[Alert Rules / Alertmanager]
+    A --> N[On-call Notification]

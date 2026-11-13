@@ -1,0 +1,10 @@
+{
+  "eventId": "evt-10002",
+  "aggregateType": "Account",
+  "aggregateId": "ACC-1001",
+  "aggregateVersion": 42,
+  "eventType": "AccountDebited",
+  "amount": 100.00,
+  "currency": "INR",
+  "occurredAt": "2026-11-07T10:15:30Z"
+}

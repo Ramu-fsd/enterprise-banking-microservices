@@ -1,0 +1,8 @@
+flowchart TD
+    A[Consume payment command] --> B[Call external payment gateway]
+    B --> C[Gateway may complete charge]
+    C --> D[Application crashes before Kafka offset commit]
+    D --> E[Command is replayed]
+    E --> F[Gateway call may repeat]
+    F --> G[Use stable idempotency key + persisted operation state]
+    G --> H[Reconcile uncertain outcomes]

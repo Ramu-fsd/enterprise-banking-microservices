@@ -1,0 +1,9 @@
+{
+  "eventId": "evt-8f32a1",
+  "eventType": "PaymentInitiated",
+  "paymentId": "PAY-2026-000104",
+  "accountId": "ACC-100045",
+  "amount": 12500.00,
+  "currency": "INR",
+  "occurredAt": "2026-11-07T10:15:30Z"
+}

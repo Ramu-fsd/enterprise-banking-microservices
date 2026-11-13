@@ -1,0 +1,12 @@
+flowchart LR
+    Producer[Producer applications] --> BrokerA
+    subgraph Cluster[Kafka Cluster]
+      BrokerA[Broker 1]
+      BrokerB[Broker 2]
+      BrokerC[Broker 3]
+    end
+    BrokerA --- BrokerB
+    BrokerB --- BrokerC
+    BrokerC --- BrokerA
+    BrokerA --> ConsumerA[Consumer group A]
+    BrokerB --> ConsumerB[Consumer group B]

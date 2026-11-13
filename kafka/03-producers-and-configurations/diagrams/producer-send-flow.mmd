@@ -1,0 +1,9 @@
+flowchart LR
+  App[Application] --> Producer[Kafka Producer]
+  Producer --> Serializer[Serializer]
+  Serializer --> Partitioner[Partitioner]
+  Partitioner --> Accumulator[Record Accumulator]
+  Accumulator --> Sender[Sender thread]
+  Sender --> Broker[Partition leader]
+  Broker --> Ack[Broker acknowledgement]
+  Ack --> Producer

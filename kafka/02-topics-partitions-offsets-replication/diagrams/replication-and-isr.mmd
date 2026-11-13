@@ -1,0 +1,4 @@
+flowchart LR
+  L["Leader replica"] --> F1["Follower in ISR"]
+  L --> F2["Follower in ISR"]
+  L --> F3["Follower outside ISR / catching up"]

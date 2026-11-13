@@ -1,0 +1,9 @@
+sequenceDiagram
+  participant L as Current leader
+  participant F as In-sync follower
+  participant C as Controller
+  participant P as Producer
+  L->>F: Replicate records
+  Note over L: Leader broker fails
+  C->>F: Elect eligible replica
+  F-->>P: New leader available

@@ -1,0 +1,9 @@
+flowchart TD
+  A["Consume event"] --> B["Begin DB transaction"]
+  B --> C["Insert eventId into inbox"]
+  C --> D{"Already processed?"}
+  D -->|Yes| E["Skip duplicate business effect"]
+  D -->|No| F["Apply business update"]
+  E --> G["Commit DB transaction"]
+  F --> G
+  G --> H["Commit Kafka offset"]

@@ -1,0 +1,7 @@
+flowchart TD
+    A[Payment events keyed by accountId] --> B[Assign event timestamps]
+    B --> C[Group by accountId]
+    C --> D[Five-minute event-time window]
+    D --> E[Aggregate amount and count]
+    E --> F[Apply grace period for late events]
+    F --> G[Publish account velocity indicators]

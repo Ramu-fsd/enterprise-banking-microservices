@@ -1,0 +1,20 @@
+flowchart TD
+    U[Customer / Channel] --> API[API Gateway]
+    API --> PS[Payment Service]
+    PS --> DB[(Payment Database)]
+    PS --> OB[(Outbox Table)]
+    OB --> REL[Outbox Relay / CDC]
+    REL --> PI[(payment.initiated.v1)]
+    PI --> FD[Fraud Detection]
+    FD --> RD[(payment.risk-decision.v1)]
+    RD --> PO[Payment Orchestrator]
+    PO --> PA[(payment.authorized.v1)]
+    PO --> PR[(payment.rejected.v1)]
+    PA --> LS[Ledger Service]
+    LS --> LDB[(Ledger Database)]
+    LS --> LE[(ledger.entry-posted.v1)]
+    PR --> NS[Notification Service]
+    PA --> NS
+    LE --> AN[Analytics / Reporting]
+    PI --> RETRY[Retry / DLT path]
+    RD --> RETRY

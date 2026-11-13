@@ -1,0 +1,10 @@
+flowchart TD
+    A[Poll input records] --> B[Begin Kafka transaction]
+    B --> C[Process each record]
+    C --> D[Send output records]
+    D --> E[Add next input offsets to transaction]
+    E --> F{Commit succeeds?}
+    F -->|Yes| G[Output and offsets become committed atomically]
+    F -->|No / processing failure| H[Abort transaction]
+    H --> I[Input offsets remain uncommitted and can be replayed]
+    G --> J[read_committed consumers see output]

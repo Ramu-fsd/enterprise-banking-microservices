@@ -1,0 +1,5 @@
+flowchart LR
+  Producer --> Leader["Broker 1: partition leader"]
+  Leader --> Follower1["Broker 2: follower"]
+  Leader --> Follower2["Broker 3: follower"]
+  Leader --> Consumer["Consumer fetch"]

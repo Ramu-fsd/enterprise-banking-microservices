@@ -1,0 +1,8 @@
+flowchart LR
+    APP[Banking service workload] -->|TLS + client authentication| K[(Kafka Cluster)]
+    APP -->|Authenticated schema client| SR[Schema Registry]
+    K --- ACL[Topic and consumer-group ACLs]
+    APP --- SEC[Secret Manager / PKI]
+    SEC -->|Short-lived or rotated credentials / certificates| APP
+    OPS[Restricted Operations Network] -->|Admin access| K
+    MON[Monitoring Platform] -->|Scraped metrics / secured telemetry| OBS[Dashboards and Alerts]

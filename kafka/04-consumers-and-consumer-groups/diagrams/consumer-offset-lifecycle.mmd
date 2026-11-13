@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant C as Consumer
+  participant K as Kafka
+  participant DB as Application database
+  C->>K: poll records
+  C->>DB: process record
+  DB-->>C: processing committed
+  C->>K: commit next offset
