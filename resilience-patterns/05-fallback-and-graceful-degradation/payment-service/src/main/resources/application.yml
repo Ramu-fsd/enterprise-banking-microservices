@@ -1,0 +1,15 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: payment-service
+clients:
+  risk:
+    base-url: http://localhost:8081
+    connect-timeout: 500ms
+    read-timeout: 1200ms
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
