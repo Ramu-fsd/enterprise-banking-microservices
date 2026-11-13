@@ -1,0 +1,21 @@
+# Cache-aside: read a key, then populate it on a miss
+GET customer:profile:CUST-1001
+SET customer:profile:CUST-1001 "{\"customerId\":\"CUST-1001\",\"tier\":\"GOLD\",\"version\":17}" EX 300
+
+# TTL inspection
+TTL customer:profile:CUST-1001
+
+# Explicit invalidation after authoritative DB update
+DEL customer:profile:CUST-1001
+
+# Versioned cache keys
+SET customer:profile:CUST-1001:v18 "{\"customerId\":\"CUST-1001\",\"tier\":\"PLATINUM\",\"version\":18}" EX 300
+GET customer:profile:CUST-1001:v18
+
+# Negative caching example: use a short TTL and invalidate on create
+SET customer:not-found:CUST-9999 1 EX 15
+TTL customer:not-found:CUST-9999
+DEL customer:not-found:CUST-9999
+
+# TTL jitter example: application computes a TTL in the 300-360 second range
+SET customer:reference:country:IN "India" EX 327

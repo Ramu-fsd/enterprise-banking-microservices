@@ -1,0 +1,8 @@
+# Streams
+XADD payments:events * paymentId PAY-1001 status AUTHORIZED amount 1250.50
+XRANGE payments:events - +
+XGROUP CREATE payments:events payment-workers 0 MKSTREAM
+XREADGROUP GROUP payment-workers worker-1 COUNT 10 STREAMS payments:events >
+XPENDING payments:events payment-workers
+# Use the actual returned stream entry ID with XACK:
+# XACK payments:events payment-workers <entry-id>

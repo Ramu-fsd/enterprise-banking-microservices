@@ -1,0 +1,8 @@
+# Strings and counters
+SET customer:profile:CUST-1001 "{\"name\":\"Asha\",\"tier\":\"GOLD\"}" EX 300
+GET customer:profile:CUST-1001
+MSET feature:payments:on true feature:offers:on false
+MGET feature:payments:on feature:offers:on
+INCR api:requests:client-42
+INCRBY api:requests:client-42 10
+TTL customer:profile:CUST-1001

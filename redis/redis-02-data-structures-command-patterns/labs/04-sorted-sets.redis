@@ -1,0 +1,7 @@
+# Sorted sets
+ZADD branch:service:ranking 98 branch-HYD-01 91 branch-BLR-02 95 branch-MUM-03
+ZREVRANGE branch:service:ranking 0 2 WITHSCORES
+ZRANK branch:service:ranking branch-HYD-01
+ZSCORE branch:service:ranking branch-HYD-01
+ZINCRBY branch:service:ranking 2 branch-BLR-02
+ZREM branch:service:ranking branch-MUM-03

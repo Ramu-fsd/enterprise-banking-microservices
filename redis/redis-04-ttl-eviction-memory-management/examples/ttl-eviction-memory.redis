@@ -1,0 +1,43 @@
+# Run each command block manually in redis-cli.
+# Use only a disposable local Redis instance.
+
+# 1. TTL basics
+SET session:demo user-123 EX 60
+TTL session:demo
+PTTL session:demo
+PERSIST session:demo
+TTL session:demo
+EXPIRE session:demo 30
+TTL session:demo
+
+# 2. Absolute expiry (example timestamp; use a future timestamp for your lab)
+SET quote:EURUSD 1.08
+EXPIREAT quote:EURUSD 1790000000
+TTL quote:EURUSD
+
+# 3. Inspect memory for sample keys
+HSET customer:100 id 100 name "Demo Customer" tier GOLD
+MEMORY USAGE customer:100
+TYPE customer:100
+INFO memory
+MEMORY STATS
+MEMORY DOCTOR
+
+# 4. Observe eviction on a disposable instance only.
+# Start Redis with a deliberately small maxmemory in a separate lab container:
+# docker run --name redis-eviction-lab -p 6380:6379 -d redis:7 redis-server --maxmemory 5mb --maxmemory-policy allkeys-lru
+# Connect: redis-cli -p 6380
+# Generate disposable keys; tune payload size/count to your environment.
+# MSET lab:key:1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+# INFO stats
+# CONFIG GET maxmemory-policy
+# INFO memory
+
+# 5. Compare policies (requires permission to change server config)
+# CONFIG SET maxmemory-policy allkeys-lfu
+# CONFIG GET maxmemory-policy
+# CONFIG SET maxmemory-policy noeviction
+
+# 6. Safe key iteration pattern
+SCAN 0 MATCH customer:* COUNT 100
+# Continue with the returned cursor until it returns 0.

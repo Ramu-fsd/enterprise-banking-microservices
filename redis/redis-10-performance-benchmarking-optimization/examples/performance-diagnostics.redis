@@ -1,0 +1,17 @@
+# Read-only diagnostics for a Redis performance lab.
+
+PING
+INFO stats
+INFO memory
+INFO clients
+INFO commandstats
+SLOWLOG GET 20
+LATENCY LATEST
+CLIENT LIST
+
+# Demonstrate a small pipeline in redis-cli with MULTI/EXEC only as a contrast.
+# Pipelining is a client-side batching behavior; MULTI/EXEC is transaction behavior.
+# Use a client library or redis-benchmark -P to benchmark pipeline batch sizes.
+
+# Safe incremental key scan:
+SCAN 0 MATCH customer:* COUNT 100

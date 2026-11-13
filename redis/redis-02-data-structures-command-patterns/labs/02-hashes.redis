@@ -1,0 +1,7 @@
+# Hashes
+HSET customer:profile:CUST-1001 name "Asha" tier "GOLD" country "IN"
+HGET customer:profile:CUST-1001 tier
+HMGET customer:profile:CUST-1001 name tier
+HGETALL customer:profile:CUST-1001
+HINCRBY customer:profile:CUST-1001 loginCount 1
+HDEL customer:profile:CUST-1001 country

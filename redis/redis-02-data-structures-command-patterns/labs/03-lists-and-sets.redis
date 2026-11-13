@@ -1,0 +1,13 @@
+# Lists
+LPUSH notification:queue notification-1001
+RPUSH notification:queue notification-1002
+LRANGE notification:queue 0 -1
+LPOP notification:queue
+LLEN notification:queue
+
+# Sets
+SADD customer:CUST-1001:active-products savings current-account card
+SISMEMBER customer:CUST-1001:active-products card
+SMEMBERS customer:CUST-1001:active-products
+SCARD customer:CUST-1001:active-products
+SREM customer:CUST-1001:active-products card

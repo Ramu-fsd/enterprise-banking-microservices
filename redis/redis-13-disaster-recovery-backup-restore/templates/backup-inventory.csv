@@ -1,0 +1,2 @@
+backup_id,environment,redis_version,topology,source_node,backup_type,created_at_utc,storage_location,sha256,retention_until,restore_test_date,restore_test_result,owner
+DR-EXAMPLE,nonprod,7.x,standalone,redis-dr-lab,RDB,2026-11-06T00:00:00Z,replace-with-approved-location,replace-with-sha256,replace-date,not-tested,not-tested,platform-team

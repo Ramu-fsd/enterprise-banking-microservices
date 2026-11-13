@@ -1,0 +1,20 @@
+# Safe inspection commands for a disposable Redis lab.
+
+PING
+INFO server
+INFO clients
+INFO memory
+INFO stats
+INFO replication
+INFO persistence
+SLOWLOG GET 20
+LATENCY LATEST
+ACL WHOAMI
+ACL LIST
+
+# ACL examples — uncomment and replace with a disposable lab-only secret.
+# ACL SETUSER app-cache on >LAB_ONLY_SECRET ~customer:* +get +set +del +expire +ttl
+# ACL GETUSER app-cache
+# AUTH app-cache LAB_ONLY_SECRET
+
+# Never paste production secrets into this file or commit them to Git.

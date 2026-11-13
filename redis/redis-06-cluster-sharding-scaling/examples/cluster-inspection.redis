@@ -1,0 +1,22 @@
+# Run against a Redis Cluster endpoint, not standalone Redis.
+
+# Cluster health and topology
+CLUSTER INFO
+CLUSTER NODES
+CLUSTER SLOTS
+
+# Key-to-slot inspection
+CLUSTER KEYSLOT customer:{100}:profile
+CLUSTER KEYSLOT account:{123}:balance
+CLUSTER KEYSLOT account:{123}:holds
+
+# Example same-slot multi-key operation (keys share {123})
+MSET account:{123}:balance 500 account:{123}:holds 25
+
+# Example cross-slot command: use only in a lab to observe CROSSSLOT
+# MSET account:{123}:balance 500 account:{456}:balance 900
+
+# Node-local diagnostics should be run against each node as appropriate
+INFO memory
+INFO stats
+INFO replication

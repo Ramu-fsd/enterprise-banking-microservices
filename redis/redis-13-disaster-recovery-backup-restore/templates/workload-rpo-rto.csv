@@ -1,0 +1,6 @@
+workload,authoritative_source,rebuildable,approved_rpo,approved_rto,validation_method,owner
+customer-profile-cache,customer-database,yes,TBD,TBD,cache-rebuild-and-read-check,TBD
+session-store,identity-provider-or-session-authority,depends,TBD,TBD,authenticated-session-smoke-test,TBD
+api-rate-limit-counters,policy-and-runtime-state,partial,TBD,TBD,rate-limit-behavior-test,TBD
+payment-idempotency,transactional-database,no-for-financial-safety,TBD,TBD,duplicate-submission-test,TBD
+redis-streams,event-source-or-stream-retention,depends,TBD,TBD,consumer-replay-and-dedup-test,TBD

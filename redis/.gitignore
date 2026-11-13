@@ -1,0 +1,24 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS / local
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Local Redis persistence and dumps
+dump.rdb
+appendonly.aof

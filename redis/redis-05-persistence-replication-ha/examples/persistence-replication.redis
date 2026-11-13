@@ -1,0 +1,29 @@
+# Execute in a disposable Redis lab, one command at a time.
+
+# 1. Inspect persistence configuration and state
+INFO persistence
+CONFIG GET appendonly
+CONFIG GET save
+
+# 2. Create data and request a snapshot
+SET lab:customer:100 "demo-customer"
+BGSAVE
+LASTSAVE
+
+# 3. Inspect replication role and topology
+ROLE
+INFO replication
+
+# 4. Wait for replica acknowledgement (run only when a replica is connected)
+SET lab:replication-check "value-1"
+WAIT 1 1000
+
+# 5. Inspect key durability after restart
+# Restart only the disposable lab container, then:
+GET lab:customer:100
+
+# 6. Sentinel discovery commands must be run against a Sentinel port:
+# SENTINEL masters
+# SENTINEL master banking-cache
+# SENTINEL replicas banking-cache
+# SENTINEL get-master-addr-by-name banking-cache

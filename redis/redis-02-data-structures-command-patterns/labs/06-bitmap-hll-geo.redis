@@ -1,0 +1,13 @@
+# Bitmap
+SETBIT customer:login:2026-11 42 1
+GETBIT customer:login:2026-11 42
+BITCOUNT customer:login:2026-11
+
+# HyperLogLog
+PFADD campaign:unique-visitors visitor-1 visitor-2 visitor-3
+PFCOUNT campaign:unique-visitors
+
+# Geospatial (longitude first, then latitude)
+GEOADD branches 78.4867 17.3850 HYD-01
+GEOADD branches 77.5946 12.9716 BLR-01
+GEOSEARCH branches FROMLONLAT 78.4867 17.3850 BYRADIUS 100 km WITHDIST
