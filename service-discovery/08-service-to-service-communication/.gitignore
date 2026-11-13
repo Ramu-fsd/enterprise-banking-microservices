@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+.env.*
+certs/generated/
+*.p12
+*.jks
+*.key
+*.pem
+*.crt

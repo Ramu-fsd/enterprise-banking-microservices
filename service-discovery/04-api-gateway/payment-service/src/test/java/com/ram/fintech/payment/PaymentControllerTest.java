@@ -1,0 +1,22 @@
+package com.ram.fintech.payment;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(PaymentController.class)
+class PaymentControllerTest {
+    @Autowired MockMvc mockMvc;
+
+    @Test
+    void returnsPaymentDetails() throws Exception {
+        mockMvc.perform(get("/api/payments/PAY-GW-1001"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paymentId").value("PAY-GW-1001"))
+                .andExpect(jsonPath("$.currency").value("INR"));
+    }
+}

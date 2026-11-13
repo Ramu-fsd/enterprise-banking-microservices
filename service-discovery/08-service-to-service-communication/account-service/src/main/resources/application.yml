@@ -1,0 +1,15 @@
+server:
+  port: 8444
+  ssl:
+    enabled: true
+    key-store: file:../certs/generated/account-server.p12
+    key-store-type: PKCS12
+    key-store-password: ${ACCOUNT_KEYSTORE_PASSWORD:lab-server-password}
+    key-alias: account-server
+    client-auth: need
+    trust-store: file:../certs/generated/truststore.p12
+    trust-store-type: PKCS12
+    trust-store-password: ${MTLS_TRUSTSTORE_PASSWORD:lab-trust-password}
+spring:
+  application:
+    name: account-service
