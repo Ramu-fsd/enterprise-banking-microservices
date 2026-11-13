@@ -1,0 +1,99 @@
+# Java / Maven
+**/target/
+**/build/
+**/out/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# Gradle (if used by an individual module)
+.gradle/
+**/.gradle/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+*.project
+*.classpath
+.settings/
+.metadata/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.secret
+secrets/
+config/secrets/
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+**/application-dev-local.yml
+**/application-dev-local.yaml
+
+# Certificates, keys, and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+*.cer
+*.crt
+!**/src/test/resources/certificates/README.md
+
+# Local databases and data files
+*.db
+*.sqlite
+*.sqlite3
+data/
+database-data/
+db-data/
+
+# Local container / infrastructure state
+.docker/
+docker-data/
+volumes/
+**/redis-data/
+**/kafka-data/
+**/zookeeper-data/
+**/prometheus-data/
+**/grafana-data/
+
+# Test and coverage output
+**/test-results/
+**/surefire-reports/
+**/failsafe-reports/
+**/coverage/
+**/jacoco/
+*.exec
+
+# Package-manager caches
+.npm/
+node_modules/
+.pnpm-store/
+
+# OS/editor backups
+*~
+*.bak
+*.orig
